@@ -1,29 +1,48 @@
 
 <!DOCTYPE html>
-<html lang="es" data-theme="dark">
+<html lang="es-AR" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Pronóstico del tiempo en Domselaar, Alejandro Korn, Brandsen, La Plata y CABA. Temperaturas, lluvias y viento actualizados cada cinco minutos.">
+    <meta name="description" content="Consultá el pronóstico del tiempo en Argentina: temperatura, sensación térmica, lluvia y viento para Domselaar, Alejandro Korn, Brandsen, La Plata y CABA.">
+    <meta name="author" content="GaelCanoTech">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#111827">
+    <link rel="preconnect" href="https://api.open-meteo.com">
+    <link rel="preconnect" href="https://geocoding-api.open-meteo.com">
     <meta property="og:title" content="Clima Local | Pronóstico del tiempo en Argentina">
-    <meta property="og:description" content="Consultá el tiempo, temperaturas promedio, lluvia, viento y pronóstico para localidades de Argentina. Actualización automática cada cinco minutos.">
+    <meta property="og:description" content="Consultá el pronóstico del tiempo en Argentina: temperatura, sensación térmica, lluvia y viento para Domselaar, Alejandro Korn, Brandsen, La Plata y CABA.">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_AR">
+    <meta property="og:site_name" content="Clima Local">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Clima Local | Pronóstico del tiempo en Argentina">
-    <meta name="twitter:description" content="Consultá el tiempo, temperaturas promedio, lluvia, viento y pronóstico para localidades de Argentina. Actualización automática cada cinco minutos.">
-    <title>Clima Local | Pronóstico del tiempo en Argentina</title>
+    <meta name="twitter:description" content="Pronóstico, temperatura, sensación térmica, lluvia y viento en localidades de Argentina.">
+    <title>Pronóstico del tiempo en Argentina | Clima Local</title>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            "name": "Clima Local",
+            "description": "Pronóstico meteorológico para localidades de Argentina con temperatura, sensación térmica, lluvia y viento.",
+            "applicationCategory": "WeatherApplication",
+            "operatingSystem": "Any",
+            "inLanguage": "es-AR"
+        }
+    </script>
 
     <style>
         :root {
+            color-scheme: light;
             --bg: #f3f6fb;
             --card: #ffffff;
             --text: #172337;
-            --muted: #718096;
-            --primary: #2563eb;
+            --muted: #596579;
+            --primary: #1d4ed8;
+            --link: #1d4ed8;
             --border: #e5eaf1;
-            --green: #16a34a;
-            --red: #dc2626;
+            --green: #15803d;
+            --red: #b91c1c;
             --subtle: #eff6ff;
             --subtle-text: #475569;
         }
@@ -33,11 +52,12 @@
             --bg: #111827;
             --card: #1f2937;
             --text: #e5e7eb;
-            --muted: #9ca3af;
-            --primary: #60a5fa;
+            --muted: #b8c2d1;
+            --primary: #1d4ed8;
+            --link: #93c5fd;
             --border: #374151;
-            --green: #4ade80;
-            --red: #f87171;
+            --green: #86efac;
+            --red: #fca5a5;
             --subtle: #172554;
             --subtle-text: #cbd5e1;
         }
@@ -49,11 +69,28 @@
         }
 
         body {
-            font-family: Arial, Helvetica, sans-serif;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
             background: var(--bg);
             color: var(--text);
             line-height: 1.5;
             font-size: 18px;
+        }
+
+        .skip-link {
+            position: fixed;
+            top: 8px;
+            left: 8px;
+            z-index: 20;
+            padding: 10px 14px;
+            transform: translateY(calc(-100% - 12px));
+            border-radius: 8px;
+            background: var(--card);
+            color: var(--link);
+            font-weight: 700;
+        }
+
+        .skip-link:focus {
+            transform: translateY(0);
         }
 
         header {
@@ -94,6 +131,7 @@
 
         .theme-toggle,
         .back-to-top {
+            min-height: 44px;
             border: 1px solid var(--border);
             background: var(--card);
             color: var(--text);
@@ -124,11 +162,11 @@
         }
 
         .logo span {
-            color: var(--primary);
+            color: var(--link);
         }
 
         .status {
-            font-size: 14px;
+            font-size: 15px;
             color: var(--muted);
         }
 
@@ -171,6 +209,7 @@
 
         .city-search input {
             width: 100%;
+            min-height: 48px;
             padding: 12px 14px;
             border: 1px solid var(--border);
             border-radius: 9px;
@@ -204,7 +243,10 @@
         }
 
         .city-suggestions [role="option"] {
+            display: flex;
+            align-items: center;
             width: 100%;
+            min-height: 44px;
             padding: 10px;
             border-radius: 6px;
             color: var(--text);
@@ -221,7 +263,7 @@
             min-height: 1.5em;
             margin-top: 5px;
             color: var(--muted);
-            font-size: 15px;
+            font-size: 16px;
         }
 
         .city-group-title {
@@ -233,6 +275,7 @@
         }
 
         .city-btn {
+            min-height: 44px;
             border: 1px solid var(--border);
             background: var(--card);
             color: var(--text);
@@ -281,7 +324,7 @@
 
         .date {
             color: var(--muted);
-            font-size: 15px;
+            font-size: 16px;
         }
 
         .temperature {
@@ -358,7 +401,7 @@
 
         .hour small {
             color: var(--muted);
-            font-size: 14px;
+            font-size: 15px;
         }
 
         .days {
@@ -391,7 +434,7 @@
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: 8px 14px;
             color: var(--subtle-text);
-            font-size: 15px;
+            font-size: 16px;
             text-align: left;
         }
 
@@ -438,17 +481,20 @@
         }
 
         .sources {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
             gap: 12px;
         }
 
         .source {
+            flex: 0 1 calc((100% - 24px) / 3);
+            max-width: calc((100% - 24px) / 3);
             border: 1px solid var(--border);
             border-radius: 10px;
             padding: 15px;
             background: var(--card);
-            text-align: left;
+            text-align: center;
         }
 
         .source h3 {
@@ -458,13 +504,13 @@
         }
 
         .source p {
-            font-size: 14px;
+            font-size: 15px;
             color: var(--muted);
             margin-bottom: 8px;
         }
 
         .source-status {
-            font-size: 14px;
+            font-size: 15px;
             font-weight: bold;
             text-align: center;
         }
@@ -480,7 +526,7 @@
         }
 
         .updated {
-            font-size: 14px;
+            font-size: 15px;
             color: var(--muted);
             text-align: center;
             margin-top: 10px;
@@ -507,7 +553,7 @@
 
         footer {
             padding: 20px 14px;
-            font-size: 14px;
+            font-size: 15px;
             color: var(--muted);
         }
 
@@ -520,7 +566,11 @@
         }
 
         footer a {
-            color: var(--primary);
+            color: var(--link);
+        }
+
+        a {
+            color: var(--link);
         }
 
         .social-link {
@@ -542,12 +592,27 @@
             margin-bottom: 15px;
         }
 
-        .source-intro { font-size: 15px; text-align: left; }
-        .api-note { font-size: 14px; margin: 15px 0 0; text-align: left; }
+        .source-intro { font-size: 16px; text-align: left; }
+        .api-note { font-size: 15px; margin: 15px 0 0; text-align: left; }
 
-        button:focus-visible {
-            outline: 3px solid #93c5fd;
+        :where(a, button, input, [role="option"]):focus-visible {
+            outline: 3px solid var(--link);
             outline-offset: 3px;
+        }
+
+        button {
+            touch-action: manipulation;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
         }
 
         @media (min-width: 1600px) {
@@ -638,9 +703,13 @@
                 grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
             }
 
-            .summary-grid,
-            .sources {
+            .summary-grid {
                 grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .source {
+                flex-basis: calc((100% - 12px) / 2);
+                max-width: calc((100% - 12px) / 2);
             }
 
             .day-main {
@@ -677,7 +746,7 @@
                 grid-column: 2;
                 grid-row: 1;
                 padding: 8px 10px;
-                font-size: clamp(13px, 3.8vw, 16px);
+                font-size: clamp(14px, 3.8vw, 16px);
             }
 
             .logo,
@@ -700,7 +769,7 @@
 
             .city-btn {
                 padding: 9px 12px;
-                font-size: 15px;
+                font-size: 16px;
             }
 
             .card {
@@ -721,9 +790,13 @@
                 grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
             }
 
-            .summary-grid,
-            .sources {
+            .summary-grid {
                 grid-template-columns: minmax(0, 1fr);
+            }
+
+            .source {
+                flex-basis: 100%;
+                max-width: 100%;
             }
 
             .temperature {
@@ -742,7 +815,7 @@
 
             .day-details {
                 grid-template-columns: minmax(0, 1fr);
-                font-size: 14px;
+                font-size: 15px;
             }
 
             .temperature-row {
@@ -778,11 +851,6 @@
                 margin: 0 auto;
             }
 
-            .source,
-            .source p {
-                text-align: center;
-            }
-
             .source-intro,
             .api-note {
                 text-align: left;
@@ -804,7 +872,7 @@
             }
 
             .status {
-                font-size: 13px;
+                font-size: 15px;
             }
         }
     </style>
@@ -812,24 +880,26 @@
 
 <body>
 
+<a class="skip-link" href="#mainContent">Saltar al contenido principal</a>
+
 <header>
     <div class="header-content">
-        <div class="logo">🌤️ CLIMA <span>LOCAL</span></div>
+        <h1 class="logo"><span aria-hidden="true">🌤️</span> CLIMA <span>LOCAL</span></h1>
         <div class="header-center">
-            <time class="clock" id="buenosAiresClock" aria-label="Hora actual de Buenos Aires"></time>
-            <span class="status" id="globalStatus">Consultando información meteorológica...</span>
+            <time class="clock" id="buenosAiresClock" aria-label="Hora actual de Buenos Aires, Argentina"></time>
+            <span class="status" id="globalStatus" role="status" aria-live="polite" aria-atomic="true">Consultando información meteorológica...</span>
         </div>
-        <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar tema">
             🌙 Tema oscuro
         </button>
     </div>
 </header>
 
-<main>
+<main id="mainContent" tabindex="-1">
 
     <!-- CIUDADES -->
-    <section>
-        <h2 class="section-title">Seleccionar localidad</h2>
+    <section aria-labelledby="locationsHeading">
+        <h2 class="section-title" id="locationsHeading">Seleccionar localidad</h2>
         <div class="city-search">
             <label for="citySearch">Buscar otra ciudad de Argentina</label>
             <div class="search-control">
@@ -841,43 +911,44 @@
                     role="combobox"
                     aria-autocomplete="list"
                     aria-controls="citySuggestions"
+                    aria-describedby="citySearchStatus"
                     aria-expanded="false">
                 <ul class="city-suggestions" id="citySuggestions" role="listbox" hidden></ul>
             </div>
-            <p class="search-status" id="citySearchStatus" aria-live="polite">
+            <p class="search-status" id="citySearchStatus" role="status" aria-live="polite">
                 Las sugerencias muestran localidades argentinas.
             </p>
         </div>
-        <h3 class="city-group-title">Localidades principales</h3>
-        <div class="city-row" id="mainCities"></div>
+        <h3 class="city-group-title" id="mainCitiesHeading">Localidades principales</h3>
+        <div class="city-row" id="mainCities" role="group" aria-labelledby="mainCitiesHeading"></div>
     </section>
 
     <!-- CLIMA ACTUAL -->
-    <section class="card">
+    <section class="card" aria-label="Clima actual" aria-busy="true" id="currentWeatherSection">
         <div id="current" class="loading">
             Cargando condiciones meteorológicas...
         </div>
     </section>
 
     <!-- PRONOSTICO HORARIO -->
-    <section class="card">
-        <h2 class="section-title">🕒 Pronóstico por hora</h2>
+    <section class="card" aria-labelledby="hourlyHeading">
+        <h2 class="section-title" id="hourlyHeading">🕒 Pronóstico por hora</h2>
         <div id="hourly" class="grid-hourly">
             <p class="loading">Cargando...</p>
         </div>
     </section>
 
     <!-- PRONOSTICO DIARIO -->
-    <section class="card">
-        <h2 class="section-title">📅 Pronóstico de los próximos 7 días</h2>
+    <section class="card" aria-labelledby="dailyHeading">
+        <h2 class="section-title" id="dailyHeading">📅 Pronóstico de los próximos 7 días</h2>
         <div id="daily" class="days">
             <p class="loading">Cargando...</p>
         </div>
     </section>
 
     <!-- RESUMEN -->
-    <section class="card">
-        <h2 class="section-title">📝 Resumen meteorológico</h2>
+    <section class="card" aria-labelledby="summaryHeading">
+        <h2 class="section-title" id="summaryHeading">📝 Resumen meteorológico</h2>
 
         <div class="summary-grid">
             <div class="summary">
@@ -893,8 +964,8 @@
     </section>
 
     <!-- FUENTES -->
-    <section class="card">
-        <h2 class="section-title">🌐 Fuentes meteorológicas</h2>
+    <section class="card" aria-labelledby="sourcesHeading">
+        <h2 class="section-title" id="sourcesHeading">🌐 Fuentes meteorológicas</h2>
 
         <p class="source-intro">
             Cada fuente se consulta de manera independiente.
@@ -970,11 +1041,11 @@
         <span>CLIMA LOCAL · Pronósticos estimados de distintas fuentes.</span>
         <span>© 2026 Todos los derechos reservados.</span>
         <span>Desarrollado con <a href="https://gaelcano.vercel.app/" target="_blank" rel="noopener">GaelCanoTech</a></span>
-        <a class="social-link" href="https://github.com/GaelCanoDev" target="_blank" rel="noopener" aria-label="GitHub">
+        <a class="social-link" href="https://github.com/gaelcanodev" target="_blank" rel="noopener" aria-label="GitHub">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.31-3.76-1.31-.51-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.76 2.26 4.65 1.6v-1.17c-2.5-.28-5.13-1.25-5.13-5.52 0-1.22.44-2.21 1.16-2.99-.12-.28-.5-1.42.11-2.95 0 0 .95-.3 3.06 1.14a10.6 10.6 0 0 1 5.57 0c2.12-1.44 3.06-1.14 3.06-1.14.61 1.53.23 2.67.11 2.95.72.78 1.16 1.77 1.16 2.99 0 4.28-2.64 5.24-5.15 5.52v1.47c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
             GitHub
         </a>
-        <a class="social-link" href="https://www.linkedin.com/in/GaelCano" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <a class="social-link" href="https://www.linkedin.com/in/gaelcano" target="_blank" rel="noopener" aria-label="LinkedIn">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52c0-.84-.69-1.52-1.55-1.52ZM7.93 18.34H4.96V9.02h2.97v9.32ZM6.45 7.75a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44Zm11.89 10.59h-2.97v-4.53c0-1.08-.02-2.47-1.51-2.47-1.52 0-1.75 1.18-1.75 2.39v4.61H9.14V9.02h2.85v1.27h.04c.4-.75 1.37-1.54 2.82-1.54 3.02 0 3.58 1.99 3.58 4.57v4.99Z"/></svg>
             LinkedIn
         </a>
@@ -1036,6 +1107,7 @@ function renderCities() {
     const renderButtons = cityList => cityList.map(city => `
         <button
             class="city-btn ${city.name === selectedCity.name ? "active" : ""}"
+            aria-pressed="${city.name === selectedCity.name}"
             onclick="selectCity('${city.name}')">
             ${city.name}
         </button>
@@ -1053,8 +1125,16 @@ function selectCity(name) {
 
     if (!selectedCity) return;
 
+    updatePageTitle();
     renderCities();
     loadWeather();
+
+}
+
+function updatePageTitle() {
+
+    document.title =
+        `Clima en ${selectedCity.name} | Pronóstico del tiempo - Clima Local`;
 
 }
 
@@ -1496,7 +1576,7 @@ function renderCurrent(data, readings, dailySources) {
         <div class="current-weather">
 
             <div>
-                <h1 class="city-name" id="currentCityName"></h1>
+                <h2 class="city-name" id="currentCityName"></h2>
 
                 <p class="date" id="currentCityRegion"></p>
 
@@ -1805,6 +1885,7 @@ function renderOpenWeather(data) {
 async function loadWeather() {
 
     const currentRequestId = ++requestId;
+    $("currentWeatherSection").setAttribute("aria-busy", "true");
     $("globalStatus").textContent =
         "Actualizando: " + selectedCity.name;
 
@@ -1934,6 +2015,7 @@ async function loadWeather() {
 
         $("globalStatus").textContent =
             "Información actualizada";
+        $("currentWeatherSection").setAttribute("aria-busy", "false");
 
     } catch (error) {
 
@@ -1959,6 +2041,7 @@ async function loadWeather() {
 
         $("globalStatus").textContent =
             "Error al actualizar";
+        $("currentWeatherSection").setAttribute("aria-busy", "false");
 
         return;
 
@@ -1989,7 +2072,12 @@ function applyTheme(theme) {
     document.documentElement.dataset.theme = theme;
     const isDark = theme === "dark";
     $("themeToggle").textContent = isDark ? "☀️ Tema claro" : "🌙 Tema oscuro";
-    $("themeToggle").setAttribute("aria-pressed", String(isDark));
+    $("themeToggle").setAttribute(
+        "aria-label",
+        isDark ? "Cambiar a tema claro" : "Cambiar a tema oscuro"
+    );
+    document.querySelector('meta[name="theme-color"]').content =
+        isDark ? "#111827" : "#f3f6fb";
     localStorage.setItem("clima-theme", theme);
 
 }
@@ -1999,10 +2087,14 @@ $("themeToggle").addEventListener("click", () => {
 });
 
 $("backToTop").addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth";
+    window.scrollTo({ top: 0, behavior });
 });
 
 applyTheme(localStorage.getItem("clima-theme") || "dark");
+updatePageTitle();
 updateBuenosAiresClock();
 setInterval(updateBuenosAiresClock, 1000);
 
