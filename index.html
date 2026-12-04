@@ -1,0 +1,1119 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pronóstico meteorológico de Domselaar, Brandsen, Alejandro Korn, La Plata y CABA.">
+    <title>Clima | Pronóstico Meteorológico</title>
+
+    <style>
+        :root {
+            --bg: #f3f6fb;
+            --card: #ffffff;
+            --text: #172337;
+            --muted: #718096;
+            --primary: #2563eb;
+            --border: #e5eaf1;
+            --green: #16a34a;
+            --red: #dc2626;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        header {
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            padding: 20px;
+        }
+
+        .header-content {
+            max-width: 1150px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .status {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        main {
+            max-width: 1150px;
+            margin: 30px auto;
+            padding: 0 18px;
+        }
+
+        .section-title {
+            font-size: 19px;
+            margin-bottom: 15px;
+        }
+
+        .cities {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .city-btn {
+            border: 1px solid var(--border);
+            background: white;
+            padding: 11px 17px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: .2s;
+        }
+
+        .city-btn:hover,
+        .city-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px;
+            margin-bottom: 22px;
+        }
+
+        .current-weather {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .city-name {
+            font-size: 25px;
+            margin-bottom: 4px;
+        }
+
+        .date {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .temperature {
+            font-size: 64px;
+            font-weight: bold;
+            letter-spacing: -3px;
+            margin: 12px 0 0;
+        }
+
+        .description {
+            font-size: 16px;
+            color: var(--muted);
+        }
+
+        .weather-icon {
+            font-size: 50px;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .metric {
+            background: var(--bg);
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .metric small {
+            color: var(--muted);
+            display: block;
+        }
+
+        .metric strong {
+            font-size: 19px;
+        }
+
+        .grid-hourly {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 10px;
+        }
+
+        .hour {
+            background: var(--bg);
+            padding: 14px 8px;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        .hour .icon {
+            font-size: 25px;
+            margin: 7px 0;
+        }
+
+        .hour small {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .days {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .day {
+            display: grid;
+            grid-template-columns: 1.3fr 45px 1fr 1fr;
+            gap: 10px;
+            align-items: center;
+            padding: 13px 5px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .day:last-child {
+            border: none;
+        }
+
+        .day-icon {
+            font-size: 24px;
+        }
+
+        .day small {
+            color: var(--muted);
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .summary {
+            background: #eff6ff;
+            padding: 18px;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .summary h3 {
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .summary p {
+            font-size: 14px;
+            color: #475569;
+        }
+
+        .sources {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .source {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 15px;
+            background: white;
+        }
+
+        .source h3 {
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .source p {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 8px;
+        }
+
+        .source-status {
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .ok { color: var(--green); }
+        .error { color: var(--red); }
+        .waiting { color: var(--muted); }
+
+        .loading {
+            color: var(--muted);
+            padding: 25px;
+            text-align: center;
+        }
+
+        .updated {
+            font-size: 12px;
+            color: var(--muted);
+            text-align: right;
+            margin-top: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        button:focus-visible {
+            outline: 3px solid #93c5fd;
+            outline-offset: 3px;
+        }
+
+        @media (max-width: 700px) {
+            main {
+                margin-top: 20px;
+            }
+
+            .current-weather {
+                grid-template-columns: 1fr;
+            }
+
+            .grid-hourly {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .summary-grid,
+            .sources {
+                grid-template-columns: 1fr;
+            }
+
+            .temperature {
+                font-size: 54px;
+            }
+
+            .day {
+                grid-template-columns: 1.2fr 35px 1fr 1fr;
+                font-size: 13px;
+            }
+
+            .header-content {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-content">
+        <div class="logo">🌤️ CLIMA <span>LOCAL</span></div>
+        <div class="status" id="globalStatus">
+            Consultando información meteorológica...
+        </div>
+    </div>
+</header>
+
+<main>
+
+    <!-- CIUDADES -->
+    <section>
+        <h2 class="section-title">Seleccionar localidad</h2>
+        <div class="cities" id="cities"></div>
+    </section>
+
+    <!-- CLIMA ACTUAL -->
+    <section class="card">
+        <div id="current" class="loading">
+            Cargando condiciones meteorológicas...
+        </div>
+    </section>
+
+    <!-- PRONOSTICO HORARIO -->
+    <section class="card">
+        <h2 class="section-title">🕒 Pronóstico por hora</h2>
+        <div id="hourly" class="grid-hourly">
+            <p class="loading">Cargando...</p>
+        </div>
+    </section>
+
+    <!-- PRONOSTICO DIARIO -->
+    <section class="card">
+        <h2 class="section-title">📅 Pronóstico de los próximos 7 días</h2>
+        <div id="daily" class="days">
+            <p class="loading">Cargando...</p>
+        </div>
+    </section>
+
+    <!-- RESUMEN -->
+    <section class="card">
+        <h2 class="section-title">📝 Resumen meteorológico</h2>
+
+        <div class="summary-grid">
+            <div class="summary">
+                <h3>☀️ Resumen del día</h3>
+                <p id="summaryDay">Esperando información...</p>
+            </div>
+
+            <div class="summary">
+                <h3>🌎 Resumen de la semana</h3>
+                <p id="summaryWeek">Esperando información...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FUENTES -->
+    <section class="card">
+        <h2 class="section-title">🌐 Fuentes meteorológicas</h2>
+
+        <p style="font-size:13px;color:#718096;margin-bottom:15px">
+            Cada fuente se consulta de manera independiente.
+            Los datos pueden presentar diferencias.
+        </p>
+
+        <div class="sources">
+
+            <div class="source">
+                <h3>Open-Meteo</h3>
+                <p>Pronóstico horario y diario.</p>
+                <div id="statusOpen" class="source-status waiting">
+                    Pendiente
+                </div>
+                <a href="https://open-meteo.com/"
+                   target="_blank" rel="noopener"
+                   style="font-size:12px">Consultar fuente ↗</a>
+            </div>
+
+            <div class="source">
+                <h3>WeatherAPI</h3>
+                <p>Pronóstico horario y diario.</p>
+                <div id="statusWeather" class="source-status waiting">
+                    API Key pendiente
+                </div>
+                <a href="https://www.weatherapi.com/"
+                   target="_blank" rel="noopener"
+                   style="font-size:12px">Consultar fuente ↗</a>
+            </div>
+
+            <div class="source">
+                <h3>OpenWeather</h3>
+                <p>Pronóstico cada 3 horas.</p>
+                <div id="statusOpenWeather" class="source-status waiting">
+                    API Key pendiente
+                </div>
+                <a href="https://openweathermap.org/"
+                   target="_blank" rel="noopener"
+                   style="font-size:12px">Consultar fuente ↗</a>
+            </div>
+
+        </div>
+
+        <div class="updated" id="updated"></div>
+    </section>
+
+</main>
+
+<footer>
+    CLIMA LOCAL · Información meteorológica de distintas fuentes.
+    <br>
+    Los pronósticos son estimaciones y pueden diferir entre proveedores.
+</footer>
+
+
+<script>
+
+// ==========================================
+// CONFIGURACIÓN
+// ==========================================
+
+// Agregar las claves cuando estén disponibles.
+// No publicar estas claves en una web pública.
+// Para producción, utilizar un backend.
+
+const API_KEYS = {
+    weatherAPI: "",
+    openWeather: ""
+};
+
+
+// ==========================================
+// CIUDADES PRECARGADAS
+// ==========================================
+
+const cities = [
+    {
+        name: "Domselaar",
+        lat: -35.06,
+        lon: -58.31
+    },
+    {
+        name: "Brandsen",
+        lat: -35.17,
+        lon: -58.24
+    },
+    {
+        name: "Alejandro Korn",
+        lat: -35.00,
+        lon: -58.38
+    },
+    {
+        name: "La Plata",
+        lat: -34.9214,
+        lon: -57.9544
+    },
+    {
+        name: "CABA",
+        lat: -34.6037,
+        lon: -58.3816
+    }
+];
+
+let selectedCity = cities[0];
+
+let mainData = null;
+
+
+// ==========================================
+// ELEMENTOS
+// ==========================================
+
+const $ = id => document.getElementById(id);
+
+
+// ==========================================
+// CIUDADES EN PANTALLA
+// ==========================================
+
+function renderCities() {
+
+    $("cities").innerHTML = cities.map(city => `
+        <button
+            class="city-btn ${city.name === selectedCity.name ? "active" : ""}"
+            onclick="selectCity('${city.name}')">
+            ${city.name}
+        </button>
+    `).join("");
+
+}
+
+function selectCity(name) {
+
+    selectedCity = cities.find(c => c.name === name);
+
+    renderCities();
+    loadWeather();
+
+}
+
+
+// ==========================================
+// UTILIDADES
+// ==========================================
+
+function weatherInfo(code) {
+
+    const codes = {
+        0: ["☀️", "Despejado"],
+        1: ["🌤️", "Mayormente despejado"],
+        2: ["⛅", "Parcialmente nublado"],
+        3: ["☁️", "Nublado"],
+        45: ["🌫️", "Niebla"],
+        48: ["🌫️", "Niebla"],
+        51: ["🌦️", "Llovizna"],
+        53: ["🌦️", "Llovizna moderada"],
+        55: ["🌧️", "Llovizna intensa"],
+        61: ["🌧️", "Lluvia ligera"],
+        63: ["🌧️", "Lluvia moderada"],
+        65: ["🌧️", "Lluvia intensa"],
+        71: ["🌨️", "Nieve"],
+        73: ["🌨️", "Nieve moderada"],
+        75: ["❄️", "Nieve intensa"],
+        80: ["🌦️", "Chaparrones"],
+        81: ["🌧️", "Chaparrones moderados"],
+        82: ["⛈️", "Chaparrones fuertes"],
+        95: ["⛈️", "Tormenta"],
+        96: ["⛈️", "Tormenta con granizo"],
+        99: ["⛈️", "Tormenta fuerte"]
+    };
+
+    return codes[code] || ["🌡️", "Sin descripción"];
+
+}
+
+function formatDay(date) {
+
+    return new Date(date + "T12:00:00")
+        .toLocaleDateString("es-AR", {
+            weekday: "long",
+            day: "2-digit",
+            month: "short"
+        });
+
+}
+
+function formatHour(date) {
+
+    return new Date(date)
+        .toLocaleTimeString("es-AR", {
+            hour: "2-digit",
+            minute: "2-digit",
+            timeZone: "America/Argentina/Buenos_Aires"
+        });
+
+}
+
+function number(value) {
+
+    return value == null ? "--" : Math.round(value);
+
+}
+
+
+// ==========================================
+// FUENTE 1: OPEN-METEO
+// ==========================================
+
+async function getOpenMeteo(city) {
+
+    const params = new URLSearchParams({
+        latitude: city.lat,
+        longitude: city.lon,
+
+        current:
+            "temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m",
+
+        hourly:
+            "temperature_2m,precipitation_probability,weather_code,wind_speed_10m",
+
+        daily:
+            "temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code,sunrise,sunset",
+
+        forecast_days: 7,
+        timezone: "America/Argentina/Buenos_Aires"
+    });
+
+    const response = await fetch(
+        `https://api.open-meteo.com/v1/forecast?${params}`
+    );
+
+    if (!response.ok) {
+        throw new Error("Open-Meteo no respondió correctamente");
+    }
+
+    return await response.json();
+
+}
+
+
+// ==========================================
+// FUENTE 2: WEATHERAPI
+// ==========================================
+
+async function getWeatherAPI(city) {
+
+    if (!API_KEYS.weatherAPI) {
+        throw new Error("API Key no configurada");
+    }
+
+    const url = new URL(
+        "https://api.weatherapi.com/v1/forecast.json"
+    );
+
+    url.search = new URLSearchParams({
+        key: API_KEYS.weatherAPI,
+        q: `${city.lat},${city.lon}`,
+        days: 7,
+        lang: "es",
+        aqi: "no",
+        alerts: "no"
+    });
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+        throw new Error("Error consultando WeatherAPI");
+    }
+
+    return await response.json();
+
+}
+
+
+// ==========================================
+// FUENTE 3: OPENWEATHER
+// ==========================================
+
+async function getOpenWeather(city) {
+
+    if (!API_KEYS.openWeather) {
+        throw new Error("API Key no configurada");
+    }
+
+    const params = new URLSearchParams({
+        lat: city.lat,
+        lon: city.lon,
+        appid: API_KEYS.openWeather,
+        units: "metric",
+        lang: "es"
+    });
+
+    const response = await fetch(
+        `https://api.openweathermap.org/data/2.5/forecast?${params}`
+    );
+
+    if (!response.ok) {
+        throw new Error("Error consultando OpenWeather");
+    }
+
+    return await response.json();
+
+}
+
+
+// ==========================================
+// ESTADOS DE LAS FUENTES
+// ==========================================
+
+function setSourceStatus(id, message, type) {
+
+    $(id).textContent = message;
+    $(id).className = "source-status " + type;
+
+}
+
+
+// ==========================================
+// CLIMA ACTUAL
+// ==========================================
+
+function renderCurrent(data) {
+
+    const current = data.current;
+
+    const [icon, description] =
+        weatherInfo(current.weather_code);
+
+    $("current").innerHTML = `
+        <div class="current-weather">
+
+            <div>
+                <h1 class="city-name">
+                    ${selectedCity.name}
+                </h1>
+
+                <p class="date">
+                    ${new Date().toLocaleDateString("es-AR", {
+                        weekday: "long",
+                        day: "numeric",
+                        month: "long",
+                        year: "numeric"
+                    })}
+                </p>
+
+                <div class="temperature">
+                    ${number(current.temperature_2m)}°
+                </div>
+
+                <p class="description">
+                    ${icon} ${description}
+                </p>
+
+                <p class="date" style="margin-top:12px">
+                    Sensación térmica:
+                    ${number(current.apparent_temperature)} °C
+                </p>
+            </div>
+
+            <div class="metrics">
+
+                <div class="metric">
+                    <small>💧 Humedad</small>
+                    <strong>${number(current.relative_humidity_2m)}%</strong>
+                </div>
+
+                <div class="metric">
+                    <small>💨 Viento</small>
+                    <strong>${number(current.wind_speed_10m)} km/h</strong>
+                </div>
+
+                <div class="metric">
+                    <small>🌧️ Precipitación actual</small>
+                    <strong>${current.precipitation ?? "--"} mm</strong>
+                </div>
+
+                <div class="metric">
+                    <small>🌡️ Fuente</small>
+                    <strong style="font-size:14px">Open-Meteo</strong>
+                </div>
+
+            </div>
+
+        </div>
+    `;
+
+}
+
+
+// ==========================================
+// PRONÓSTICO POR HORA
+// ==========================================
+
+function renderHourly(data) {
+
+    const hourly = data.hourly;
+
+    const now = new Date();
+
+    let start = hourly.time.findIndex(time =>
+        new Date(time) >= now
+    );
+
+    if (start === -1) start = 0;
+
+    const hours = hourly.time.slice(start, start + 24);
+
+    $("hourly").innerHTML = hours.map((time, i) => {
+
+        const index = start + i;
+
+        const [icon] = weatherInfo(
+            hourly.weather_code[index]
+        );
+
+        return `
+            <div class="hour">
+
+                <small>${formatHour(time)}</small>
+
+                <div class="icon">${icon}</div>
+
+                <strong>
+                    ${number(hourly.temperature_2m[index])}°
+                </strong>
+
+                <small>
+                    🌧️ ${hourly.precipitation_probability[index] ?? "--"}%
+                </small>
+
+            </div>
+        `;
+
+    }).join("");
+
+}
+
+
+// ==========================================
+// PRONÓSTICO DE 7 DÍAS
+// ==========================================
+
+function renderDaily(data) {
+
+    const daily = data.daily;
+
+    $("daily").innerHTML = daily.time.map((date, i) => {
+
+        const [icon, description] =
+            weatherInfo(daily.weather_code[i]);
+
+        return `
+            <div class="day">
+
+                <div>
+                    <strong>${formatDay(date)}</strong>
+                    <br>
+                    <small>${description}</small>
+                </div>
+
+                <div class="day-icon">${icon}</div>
+
+                <div>
+                    <strong>
+                        ${number(daily.temperature_2m_max[i])}°
+                    </strong>
+                    <small> Máx.</small>
+                </div>
+
+                <div>
+                    <strong>
+                        ${number(daily.temperature_2m_min[i])}°
+                    </strong>
+                    <small> Mín.</small>
+                </div>
+
+            </div>
+        `;
+
+    }).join("");
+
+}
+
+
+// ==========================================
+// RESUMEN DEL DÍA Y DE LA SEMANA
+// ==========================================
+
+function generateSummary(data) {
+
+    const daily = data.daily;
+
+    const max = daily.temperature_2m_max;
+    const min = daily.temperature_2m_min;
+    const rain = daily.precipitation_probability_max;
+
+    const todayMax = max[0];
+    const todayMin = min[0];
+    const todayRain = rain[0] ?? 0;
+
+    let dayText =
+        `Se espera una temperatura máxima de ${number(todayMax)} °C ` +
+        `y una mínima de ${number(todayMin)} °C. `;
+
+    if (todayRain >= 60) {
+        dayText +=
+            `Hay una probabilidad elevada de precipitaciones (${todayRain}%).`;
+    } else if (todayRain >= 30) {
+        dayText +=
+            `Existe posibilidad de precipitaciones (${todayRain}%).`;
+    } else {
+        dayText +=
+            `La probabilidad de precipitaciones es baja (${todayRain}%).`;
+    }
+
+    const weekMax = Math.max(...max);
+    const weekMin = Math.min(...min);
+
+    const hottest = max.indexOf(weekMax);
+    const coldest = min.indexOf(weekMin);
+
+    const rainyDays = rain.filter(value => value >= 60).length;
+
+    const weekText =
+        `Durante los próximos 7 días se esperan temperaturas ` +
+        `entre ${number(weekMin)} °C y ${number(weekMax)} °C. ` +
+        `El día más cálido será ${formatDay(daily.time[hottest])} ` +
+        `y el más frío ${formatDay(daily.time[coldest])}. ` +
+        (rainyDays > 0
+            ? `Se identifican ${rainyDays} días con probabilidad de lluvia igual o superior al 60%.`
+            : `No se identifican días con probabilidad de lluvia igual o superior al 60%.`);
+
+    $("summaryDay").textContent = dayText;
+    $("summaryWeek").textContent = weekText;
+
+}
+
+
+// ==========================================
+// PROCESAR WEATHERAPI
+// ==========================================
+
+function renderWeatherAPI(data) {
+
+    const current = data.current;
+
+    setSourceStatus(
+        "statusWeather",
+        `Disponible · ${current.temp_c} °C · ${current.condition.text}`,
+        "ok"
+    );
+
+}
+
+
+// ==========================================
+// PROCESAR OPENWEATHER
+// ==========================================
+
+function renderOpenWeather(data) {
+
+    const current = data.list[0];
+
+    setSourceStatus(
+        "statusOpenWeather",
+        `Disponible · ${current.main.temp.toFixed(1)} °C · ${current.weather[0].description}`,
+        "ok"
+    );
+
+}
+
+
+// ==========================================
+// CARGAR TODAS LAS FUENTES
+// ==========================================
+
+async function loadWeather() {
+
+    $("globalStatus").textContent =
+        "Actualizando: " + selectedCity.name;
+
+    $("current").innerHTML =
+        '<p class="loading">Consultando Open-Meteo...</p>';
+
+    $("hourly").innerHTML =
+        '<p class="loading">Cargando...</p>';
+
+    $("daily").innerHTML =
+        '<p class="loading">Cargando...</p>';
+
+    $("summaryDay").textContent = "Procesando información...";
+    $("summaryWeek").textContent = "Procesando información...";
+
+    setSourceStatus("statusOpen", "Consultando...", "waiting");
+
+    setSourceStatus(
+        "statusWeather",
+        API_KEYS.weatherAPI ? "Consultando..." : "API Key pendiente",
+        "waiting"
+    );
+
+    setSourceStatus(
+        "statusOpenWeather",
+        API_KEYS.openWeather ? "Consultando..." : "API Key pendiente",
+        "waiting"
+    );
+
+
+    // OPEN-METEO: FUENTE PRINCIPAL
+
+    try {
+
+        const data = await getOpenMeteo(selectedCity);
+
+        mainData = data;
+
+        renderCurrent(data);
+        renderHourly(data);
+        renderDaily(data);
+        generateSummary(data);
+
+        setSourceStatus(
+            "statusOpen",
+            "Disponible · Pronóstico de 7 días",
+            "ok"
+        );
+
+        $("updated").textContent =
+            "Última consulta: " +
+            new Date().toLocaleTimeString("es-AR");
+
+        $("globalStatus").textContent =
+            "Información actualizada";
+
+    } catch (error) {
+
+        console.error(error);
+
+        setSourceStatus(
+            "statusOpen",
+            "Error: " + error.message,
+            "error"
+        );
+
+        $("current").innerHTML =
+            "No fue posible obtener los datos principales.";
+
+        $("hourly").innerHTML = "";
+        $("daily").innerHTML = "";
+
+        $("summaryDay").textContent =
+            "No hay información disponible.";
+
+        $("summaryWeek").textContent =
+            "No hay información disponible.";
+
+        $("globalStatus").textContent =
+            "Error al actualizar";
+
+        return;
+
+    }
+
+
+    // WEATHERAPI: FUENTE SECUNDARIA
+
+    if (API_KEYS.weatherAPI) {
+
+        try {
+
+            const data = await getWeatherAPI(selectedCity);
+
+            renderWeatherAPI(data);
+
+        } catch (error) {
+
+            setSourceStatus(
+                "statusWeather",
+                "Error de consulta",
+                "error"
+            );
+
+            console.error(error);
+
+        }
+
+    }
+
+
+    // OPENWEATHER: TERCERA FUENTE
+
+    if (API_KEYS.openWeather) {
+
+        try {
+
+            const data = await getOpenWeather(selectedCity);
+
+            renderOpenWeather(data);
+
+        } catch (error) {
+
+            setSourceStatus(
+                "statusOpenWeather",
+                "Error de consulta",
+                "error"
+            );
+
+            console.error(error);
+
+        }
+
+    }
+
+}
+
+
+// ==========================================
+// INICIALIZACIÓN
+// ==========================================
+
+renderCities();
+loadWeather();
+
+
+// Actualización automática cada 30 minutos.
+
+setInterval(loadWeather, 30 * 60 * 1000);
+
+</script>
+
+</body>
+</html>
